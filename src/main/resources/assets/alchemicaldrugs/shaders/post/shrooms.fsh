@@ -1,8 +1,13 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
+
+#include <minecraft:globals.glsl>
+
 uniform sampler2D InSampler;
-in vec2 texCoord;
-out vec4 fragColor;
-#moj_import <minecraft:globals.glsl>
+
+layout(location = 0) in vec2 texCoord;
+layout(location = 0) out vec4 fragColor;
+
 vec3 hue(float h)
 {
     float r = abs(h * 6.0 - 3.0) - 1.0;
