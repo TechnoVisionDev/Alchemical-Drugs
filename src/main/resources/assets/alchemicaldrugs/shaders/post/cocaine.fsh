@@ -1,8 +1,12 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
+
 uniform sampler2D InSampler;
-in vec2 texCoord;
-out vec4 fragColor;
 uniform sampler2D PrevSampler;
+
+layout(location = 0) in vec2 texCoord;
+layout(location = 0) out vec4 fragColor;
+
 void main() {
     vec3 current = texture(InSampler, texCoord).rgb;
     vec3 previous = texture(PrevSampler, texCoord).rgb;

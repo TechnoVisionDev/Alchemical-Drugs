@@ -3,7 +3,6 @@ import com.technovision.alchemicaldrugs.client.DrugVisuals;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.resource.CrossFrameResourcePool;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,7 +16,7 @@ public abstract class GameRendererMixin {
     @Shadow @Final private RenderTarget mainRenderTarget;
     @Shadow @Final private CrossFrameResourcePool resourcePool;
     @Inject(method = "renderLevel", at = @At("TAIL"))
-    private void alchemicaldrugs$renderEffects(DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void alchemicaldrugs$renderEffects(CallbackInfo ci) {
         DrugVisuals.render(minecraft, mainRenderTarget, resourcePool);
     }
 }

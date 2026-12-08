@@ -27,10 +27,10 @@
   ],
   "depends": {
     "fabricloader": ">=0.19.5",
-    "fabric-api": ">=0.160.0",
-    "minecraft": "~26.2",
+    "fabric-api": ">=0.161.0",
+    "minecraft": "~26.3",
     "java": ">=25",
-    "alchemistry": ">=1.0.3",
+    "alchemistry": ">=1.0.5",
     "chemlib": ">=1.0.2"
   }
 }
