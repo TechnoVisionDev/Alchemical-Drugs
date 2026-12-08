@@ -1,17 +1,17 @@
-# Alchemical Drugs — Fabric 26.2
+# Alchemical Drugs — Fabric 26.3
 
-Alchemistry addon by TechnoVision, updated from Minecraft 1.19.2 to **Minecraft Java 26.2**.
+Alchemistry addon by TechnoVision, updated from Minecraft 1.19.2 to **Minecraft Java 26.3**.
 
 ## Install
 
-Use **Java 25**, **Fabric Loader 0.19.5 or newer**, and these Minecraft 26.2 builds in your instance's `mods` folder:
+Use **Java 25**, **Fabric Loader 0.19.5 or newer**, and these Minecraft 26.3 builds in your instance's `mods` folder:
 
-- `AlchemicalDrugs-1.1.0+mc26.2.jar` from `build/libs/`
-- Fabric API `0.160.0+26.2` or a compatible newer 26.2 release
-- ChemLib `1.0.2+mc26.2`
-- Alchemistry `1.0.3` for Minecraft 26.2
+- `AlchemicalDrugs-1.1.0+mc26.3.jar` from `build/libs/`
+- Fabric API `0.161.0+26.3` or a compatible newer 26.3 release
+- ChemLib `1.0.2+mc26.3`
+- Alchemistry `1.0.5` for Minecraft 26.3
 
-The matching chemistry ports are in the [ChemLib 26.2 branch](https://github.com/SmashingMods/ChemLib-Fabric/tree/26.2) and [Alchemistry 26.2 branch](https://github.com/SmashingMods/Alchemistry-Fabric/tree/26.2). Their older 1.19.2 builds cannot be used. Alchemistry bundles its energy and configuration libraries. This addon no longer needs Satin; its effects use Minecraft's rendering API. REI remains optional through Alchemistry.
+The matching chemistry ports are in the [ChemLib 26.3 branch](https://github.com/SmashingMods/ChemLib-Fabric/tree/26.3) and [Alchemistry 26.3 branch](https://github.com/SmashingMods/Alchemistry-Fabric/tree/26.3) (the Alchemistry `main` branch). Their older 1.19.2 and 26.2 builds cannot be used. Alchemistry bundles its energy and configuration libraries. This addon no longer needs Satin; its effects use Minecraft's rendering API. REI remains optional through Alchemistry.
 
 ## Preserved features
 
@@ -28,13 +28,13 @@ Registry IDs are preserved; conversion of existing 1.19.2 worlds has not been te
 
 ## Build
 
-Install JDK 25. The wrapper uses Gradle 9.5.1 and Fabric Loom 1.17.20, following the [Fabric 26.2 migration guidance](https://fabricmc.net/2026/06/15/262.html).
+Install JDK 25. The wrapper uses Gradle 9.7.1 and Fabric Loom 1.18.2, following the [Fabric 26.3 migration guidance](https://fabricmc.net/2026/09/15/263.html).
 
 Build the matching ChemLib and Alchemistry ports first. By default this project uses the existing sibling files:
 
 ```text
-../ChemLib-Fabric/build/libs/ChemLib-1.0.2+mc26.2.jar
-../Alchemistry-Fabric/build/libs/Alchemistry-1.0.3+fabric-26.2.jar
+../ChemLib-Fabric/build/libs/ChemLib-1.0.2+mc26.3.jar
+../Alchemistry-Fabric/build/libs/Alchemistry-1.0.5.jar
 ```
 
 Or supply the actual JAR paths explicitly (their filenames may differ):

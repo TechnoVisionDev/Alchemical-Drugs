@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17.20'
+    id 'net.fabricmc.fabric-loom' version '1.18.2'
     id 'maven-publish'
 }
 version = "${project.mod_version}+mc${project.minecraft_version}"
@@ -7,10 +7,10 @@ group = project.maven_group
 base { archivesName = project.archives_base_name }
 repositories { mavenCentral() }
 
-def chemLibJar = file(providers.gradleProperty('chemlib_jar').getOrElse('../ChemLib-Fabric/build/libs/ChemLib-1.0.2+mc26.2.jar'))
-def alchemistryJar = file(providers.gradleProperty('alchemistry_jar').getOrElse('../Alchemistry-Fabric/build/libs/Alchemistry-1.0.3+fabric-26.2.jar'))
+def chemLibJar = file(providers.gradleProperty('chemlib_jar').getOrElse('../ChemLib-Fabric/build/libs/ChemLib-1.0.2+mc26.3.jar'))
+def alchemistryJar = file(providers.gradleProperty('alchemistry_jar').getOrElse('../Alchemistry-Fabric/build/libs/Alchemistry-1.0.5.jar'))
 [chemLibJar, alchemistryJar].each {
-    if (!it.exists()) throw new GradleException("Missing 26.2 dependency: ${it}. See README.md for build instructions.")
+    if (!it.exists()) throw new GradleException("Missing 26.3 dependency: ${it}. See README.md for build instructions.")
 }
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"

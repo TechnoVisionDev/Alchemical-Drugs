@@ -140,7 +140,7 @@ public class AlchemicalDrugsGameTest {
         var registry = test.getLevel().registryAccess().lookupOrThrow(Registries.TRADE_SET);
         for (int level = 1; level <= 3; level++) {
             var set = registry.getValueOrThrow(VillagerRegistry.DEALER.getTrades(level));
-            test.assertTrue(set.getTrades().size() == 11, "All 11 trades at level " + level);
+            test.assertTrue(set.trades().size() == 11, "All 11 trades at level " + level);
             var dealer = test.spawn(EntityTypes.VILLAGER, new BlockPos(1, 2, 1));
             dealer.setVillagerData(dealer.getVillagerData().withProfession(test.getLevel().registryAccess(), VillagerRegistry.DEALER_KEY).withLevel(level));
             test.assertTrue(dealer.getOffers().size() == 2, "Dealer generates two offers at level " + level);

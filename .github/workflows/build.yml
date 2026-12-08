@@ -12,12 +12,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SmashingMods/ChemLib-Fabric
-          ref: 99e4088cbf19a8a863be8f2b61ef7d9feca9f15c
+          ref: 7f9b2b5ebf774f6aa16ad84bc5bca49ebdc8f5ae
           path: ChemLib-Fabric
       - uses: actions/checkout@v4
         with:
           repository: SmashingMods/Alchemistry-Fabric
-          ref: 5e7f6139ff632a2fed8a754b36fc2b254bc4f4d9
+          ref: 85ce4bb9c5c5199f1a0213d21a9cbf1bb868205f
           path: Alchemistry-Fabric
       - uses: actions/setup-java@v4
         with:
@@ -27,13 +27,13 @@ jobs:
       - name: Build companion chemistry ports
         run: |
           bash ChemLib-Fabric/gradlew -p ChemLib-Fabric assemble
-          bash Alchemistry-Fabric/gradlew -p Alchemistry-Fabric assemble -Pchemlib_jar="$GITHUB_WORKSPACE/ChemLib-Fabric/build/libs/ChemLib-1.0.2+mc26.2.jar"
+          bash Alchemistry-Fabric/gradlew -p Alchemistry-Fabric assemble
       - name: Build addon and run server tests
         working-directory: Alchemical-Drugs
-        run: bash gradlew build -Palchemistry_jar="$GITHUB_WORKSPACE/Alchemistry-Fabric/build/libs/Alchemistry-1.0.3+mc26.2.jar"
+        run: bash gradlew build -Palchemistry_jar="$GITHUB_WORKSPACE/Alchemistry-Fabric/build/libs/Alchemistry-1.0.5.jar"
       - uses: actions/upload-artifact@v4
         with:
-          name: AlchemicalDrugs-26.2
+          name: AlchemicalDrugs-26.3
           path: Alchemical-Drugs/build/libs/*.jar
       - uses: actions/upload-artifact@v4
         if: failure()
